@@ -55,7 +55,7 @@ void jit_uni_lstm_cell_postgemm_bwd_t<isa, src_data_t,
     const Vmm one_vmm(one_idx);
     const Xmm one_xmm(one_idx);
 
-    // Adress maping
+    // Address mapping
     const Address one_addr = ptr[table_reg];
     // We start code generations here
     preamble();

@@ -770,7 +770,7 @@ void jit_avx512_core_bf16_1x1_conv_kernel_t::reduce_loop(
                         jge(skip_tail_load, T_NEAR);
                         vpbroadcastw(
                                 vreg_bcast, bcast_ptr(i_reduce, i_ur, false));
-                        // clear duplciate high word
+                        // clear duplicate high word
                         vpsrld(vreg_bcast, vreg_bcast, 16);
                         jmp(reduce_load_done, T_NEAR);
                         L(skip_tail_load);
@@ -800,7 +800,7 @@ void jit_avx512_core_bf16_1x1_conv_kernel_t::reduce_loop(
                                 jge(skip_tail_load, T_NEAR);
                                 vpbroadcastw(zmm_tmp2,
                                         bcast_ptr(i_reduce, i_ur, false));
-                                // clear duplciate high word
+                                // clear duplicate high word
                                 vpsrld(zmm_tmp2, zmm_tmp2, 16);
                                 jmp(reduce_load_done, T_NEAR);
                                 L(skip_tail_load);

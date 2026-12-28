@@ -148,7 +148,7 @@ void jit_uni_rnn_cell_postgemm_fwd_t<isa, src_data_t,
     // TODO: smarter handling of tails with Zmm -> Ymm -> Xmm -> scalar
     L(rem_loop_start_label);
     {
-        // remaping registers to Xmms
+        // remapping registers to Xmms
         const Xmm Gs(G.getIdx());
         const Xmm tmp1s_vmm(tmp1_vmm.getIdx());
 

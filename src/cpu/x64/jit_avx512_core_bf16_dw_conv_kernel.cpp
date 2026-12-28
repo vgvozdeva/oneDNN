@@ -1441,7 +1441,7 @@ void jit_avx512_dw_conv_bwd_weights_kernel_bf16_t::calculate_w_unrolling(
                 unroll_w_tail += unroll_w;
                 unroll_trips--;
             } else {
-                /* Idealy, this case shouldn't happen */
+                /* Ideally, this case shouldn't happen */
                 unroll_w_tail += (unroll_w - unroll_w / 2);
                 unroll_w = unroll_w / 2;
             }

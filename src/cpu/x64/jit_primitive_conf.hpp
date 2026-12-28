@@ -726,7 +726,7 @@ struct jit_brdgmm_conv_conf_t {
     dim_t chb_tail;
     dim_t nb_ch_blocking;
     dim_t nb_ow, ow_block, ow_tail;
-    // idx of jit kernel when mutiple jit kernels are used in a primitive.
+    // idx of jit kernel when multiple jit kernels are used in a primitive.
     int chb_tail_idx, ow_tail_idx, nb_ch_blocking_idx;
     dim_t adjusted_batch_size;
 

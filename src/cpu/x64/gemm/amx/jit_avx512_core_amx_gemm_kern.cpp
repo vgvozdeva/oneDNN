@@ -137,7 +137,7 @@ void jit_avx512_core_amx_gemm_kern_t::generate() {
     test(K, K);
     jle(loopE, T_NEAR);
 
-    /* Initializing tile. First value is pallate ID */
+    /* Initializing tile. First value is palette ID */
     mov(TILEQ(0x00), 1);
     mov(TILEQ(0x08), 0);
     mov(TILEQ(0x20), 0);

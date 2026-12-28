@@ -52,7 +52,7 @@ public:
      * @param host <required> - user primitive where post-ops generated code is
      * injected
      * @param post_ops <required> - struct representing requested post-ops chain
-     * @binary_static_params <reguired> - static params needed for binary_injector.
+     * @binary_static_params <required> - static params needed for binary_injector.
      * see: jit_uni_binary_injector.hpp for more info.
      * @param eltwise_static_params <optional> - allows user specify non default
      * params for eltwise_injector

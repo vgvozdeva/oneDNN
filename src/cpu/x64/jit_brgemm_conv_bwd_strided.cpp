@@ -1385,7 +1385,8 @@ void brgemm_convolution_bwd_strided_base_t::ker_base(
 
     // od = (id + FP - kd * DD) / SD <-- general relation for all sets of (od, id, kd) that overlap
     // for a given index from diff_src, we need to find the appropriate stride sector
-    // omiting kw range, because it was already calculated inside get_kw_range()
+    // omitting kw range, because it was already calculated inside
+    // get_kw_range()
     brgemm_convolution_bwd_utils::set_k_range(
             FP, DD, SD, id, OD, KD, kd_s_, kd_f_);
     brgemm_convolution_bwd_utils::set_k_range(

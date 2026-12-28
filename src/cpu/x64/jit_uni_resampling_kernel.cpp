@@ -612,7 +612,7 @@ void jit_uni_resampling_kernel_t<isa,
 
         if (conf_.is_saturation_needed && conf_.ndims >= 4) {
             // When saturation is needed, and the shape has larger than
-            // 4 dimemsions, we have no space for holding information for
+            // 4 dimensions, we have no space for holding information for
             // saturation in registers when using NE_CONVERT instructions.
             // Therefore, it is needed to repeat resaturation initialization
             // before every store operation

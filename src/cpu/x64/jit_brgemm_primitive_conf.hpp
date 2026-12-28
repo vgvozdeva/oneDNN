@@ -90,7 +90,7 @@ struct jit_brgemm_primitive_conf_t {
     // Compute kernel-spatial dimension size.
     int ks() const;
 
-    // Compute foward weights oc-block.
+    // Compute forward weights oc-block.
     int get_weights_oc_block() const;
 };
 

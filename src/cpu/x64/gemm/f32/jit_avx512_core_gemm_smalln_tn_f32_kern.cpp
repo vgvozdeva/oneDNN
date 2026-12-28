@@ -311,7 +311,7 @@ struct xbyak_gemm_smalln_tn_t : public jit_generator_t {
     }
 
     void zero_accumulators() {
-        // Set accumlators to zero.
+        // Set accumulators to zero.
         if (isAlpha0) { // zero all.
             for (int ii = 0; ii < 32; ii++) // 0-31
                 vpxorq(zmm_reg[ii], zmm_reg[ii], zmm_reg[ii]);

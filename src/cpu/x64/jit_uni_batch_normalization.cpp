@@ -209,7 +209,7 @@ struct jit_bnorm_conf_t {
 
         // spatial_thr_allowed is meant to help maintain
         // consistent decisions about spatial threading
-        // between mutiple invocations of this routine.
+        // between multiple invocations of this routine.
         // It is caller's responsibility to check the
         // return value and pass it as a flag to the
         // next call if needed.

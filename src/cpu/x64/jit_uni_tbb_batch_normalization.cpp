@@ -347,7 +347,7 @@ struct jit_bnorm_process_relu_t {
         h_->uni_vcmpps(vmask, vmm_dst, vzero_, jit_generator_t::_cmp_lt_os);
         h_->uni_vmulps(valpha, valpha, vmm_dst);
         h_->uni_vblendvps(
-                vmm_dst, vmm_dst, valpha, vmask); // swaped aux and dst
+                vmm_dst, vmm_dst, valpha, vmask); // swapped aux and dst
     }
 
     void bwd_process_relu_avx2(Vmm vdiff_dst, const int off = 0) {

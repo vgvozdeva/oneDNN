@@ -1338,7 +1338,7 @@ struct jit_uni_reorder_kernel_f32_t : public kernel_t, public jit_generator_t {
     }
 
     void check_if_this_is_last_chunk(const Reg64 reg_curr_chunk, int node_id) {
-        // Chunks are backwards numered i.e:
+        // Chunks are backwards numbered i.e:
         // [0] -> [node_size]
         // [1] -> [node_size - 1]
         // ...
@@ -1793,7 +1793,7 @@ private:
     const Reg64 fp8_cvt_scratch_ = bf16_emu_scratch_;
 };
 
-// Seperate class for no unroll/threading burden
+// Separate class for no unroll/threading burden
 struct jit_single_blk_kernel_t : public jit_generator_t {
     DECLARE_CPU_JIT_AUX_FUNCTIONS(jit_single_blk_kernel)
     static bool applicable(const prb_t &p) {
@@ -2655,7 +2655,7 @@ void jit_uni_reorder_t::reduce_compensation(char *out,
 void jit_uni_reorder_t::fill_curr_data_chunks(const tr::prb_t &prb,
         const int off, const dim_t *omp_data_chunks, const int omp_ndims,
         tr::tail_call_param_t &c) const {
-    // Chunks are backwards numered i.e:
+    // Chunks are backwards numbered i.e:
     // [0] -> [node_size]
     // [1] -> [node_size - 1]
     // ...

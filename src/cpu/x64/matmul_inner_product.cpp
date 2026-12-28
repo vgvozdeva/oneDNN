@@ -159,7 +159,7 @@ int matmul_inner_product_fwd_t::pd_t::get_k_blk(format_tag_t tag) const {
 // If none of the above requirements are met then a plain layout will be
 // used.
 //
-// Note: this implementation is only guranteed to work with a set of the
+// Note: this implementation is only guaranteed to work with a set of the
 // pre-defined layouts therefore there is no need to implement a generic
 // mechanism to map inner product weights layouts to the matmul ones and
 // vice versa.

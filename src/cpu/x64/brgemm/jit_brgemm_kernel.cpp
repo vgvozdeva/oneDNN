@@ -3777,7 +3777,7 @@ void jit_brgemm_kernel_t<Wmm>::gemm_microkernel(int bd_block2, bool is_bdb_tail,
                     const dim_t prefetch_offset
                             = B_offset(prefetch_count_B++, rd) + rdb_B_offset();
                     // Only use EVEX_compress_addr_safe/make_safe_addr
-                    // when prefetch_offset > INT_MAX forr perf purpose
+                    // when prefetch_offset > INT_MAX for perf purpose
                     if (prefetch_offset <= INT_MAX) {
                         prefetcht0(ptr[reg_aux_B + prefetch_offset]);
                     } else {

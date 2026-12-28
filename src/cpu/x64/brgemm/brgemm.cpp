@@ -455,7 +455,7 @@ status_t brgemm_desc_set_postops(brgemm_desc_t *brg,
     brg->with_binary = !everyone_is(-1, binary_ind, prelu_ind);
 
     // NOTE: Using brg->isa_impl here is a bit dangerous as it can change before
-    //       kernel creation, so there is no gaurantee that the isa checked here
+    //       kernel creation, so there is no guarantee that the isa checked here
     //       matches the isa used at kernel creation time. For now this can only
     //       happen for bf32, where isa during this check is avx512_core and isa
     //       at kernel creation time is avx512_core_amx_bf16. It just so happens
@@ -507,7 +507,7 @@ status_t brgemm_desc_set_postops(brgemm_desc_t *brg,
         // types:
         //     1) common (mask = 0)
         //     2) per_n_dim_scale - broadcast across n dimension;
-        //        for convolution and inner product promitives it corresponds
+        //        for convolution and inner product primitives it corresponds
         //        to "per_oc" mask = 1 << 1; for matmul - to
         //        mask = (1 << (ndims - 1))), where ndims is number of
         //        dimensions for original matmul problem

@@ -3735,7 +3735,7 @@ void jit_brgemm_amx_uker_t::top_loop(brgemm_iteration_t &bi) {
     const auto &tloop = imap_[bi.apply_postops];
     if (actual_ils(bi.apply_postops, bi.skip_accumulation) && roll_bd_loop
             && tloop.ldis.size() == 1) {
-        // update reg_C and reg_D if they they were not updated yet
+        // update reg_C and reg_D if they were not updated yet
         safe_add(reg_C, bi.bdi->C_shift, reg_tmp_offt);
         safe_add(reg_D, bi.bdi->D_shift, reg_tmp_offt);
         if (brg.req_comp_pads_with_bcast)

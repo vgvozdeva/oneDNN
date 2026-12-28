@@ -233,7 +233,7 @@ private:
     const int idx_start = 2;
     inline int get_max_regs() const { return isa_has_bf16(jcp.isa) ? 30 : 25; }
 
-    /* Offset between input and accummulators is 3, therefore, assume 'kw'
+    /* Offset between input and accumulators is 3, therefore, assume 'kw'
      * is no larger than 3*/
     Xbyak::Zmm zmm_bias_reg = Xbyak::Zmm(0);
     Xbyak::Zmm zmm_out_reg = Xbyak::Zmm(1);

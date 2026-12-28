@@ -2067,7 +2067,7 @@ private:
     const Address BETA = qword[rsp + 64];
     const Address ORIG_A = qword[rsp + 80];
     const Address MASK = dword[rsp + 88];
-    // STRIDE requires padding to 32 bytes to accomodate ymm loads/stores
+    // STRIDE requires padding to 32 bytes to accommodate ymm loads/stores
     const Address STRIDE = qword[rsp + 120];
     const Address WS_BUF = qword[rsp + 152];
     const Address ORIG_SP = qword[rsp + 160];

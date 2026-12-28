@@ -91,7 +91,7 @@ void extend_binary_args_per_w(const post_ops_t &post_ops,
  * @param rhs_addr_cache_reg - gpr register used for caching part of calculated
  * offset, this register is always preserved.
  * @param preserve_gpr_helpers - determines whether gpr registers specified above
- * should be preserved (pushed to stack and poped back afterwords) between
+ * should be preserved (pushed to stack and popped back afterwards) between
  * compute_vector_range calls.
  * @param preserve_vmm_helper - determines whether vmm helper register specified
  * above should be preserved between compute_vector_range calls.

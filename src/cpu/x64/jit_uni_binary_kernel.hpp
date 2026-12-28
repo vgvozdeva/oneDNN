@@ -128,7 +128,7 @@ struct jit_uni_binary_kernel_t : public binary_kernel_t {
 
     // For the ternary select operation, a conditional value is required
     // for computation in addition to src0 and src1. The number of unroll
-    // registers are adjusted to accomodate for the extra input.
+    // registers are adjusted to accommodate for the extra input.
     const int unroll_regs_ = is_avx512 ? (conf_.is_ternary_op ? 3 : 8)
                                        : (conf_.is_ternary_op ? 1 : 4);
     const int offt_src0_;

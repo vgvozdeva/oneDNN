@@ -50,7 +50,7 @@ private:
     void generate() override {
         if (is_lazy_) {
             Xbyak::Label skip_tilecfg;
-            // Store currect tilecfg into `old_palette`.
+            // Store current tilecfg into `old_palette`.
             sttilecfg(ptr[abi_param2]);
             // Move tilecfg into Zmm for further comparison.
             vmovdqu64(Xbyak::Zmm(0), ptr[abi_param2]);

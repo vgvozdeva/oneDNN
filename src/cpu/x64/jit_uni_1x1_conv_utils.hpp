@@ -188,7 +188,7 @@ struct rtus_driver_t : public jit_generator_t {
          * changing register type  on runtime
          * seems dangerous,and some xbyak functions might
          * fail to work on reg_v, reg_zero because of this
-         * data_type change, e.g. uni_vpxor doen't
+         * data_type change, e.g. uni_vpxor doesn't
          * work on reg_zero now*/
         auto Vmm = [this](int idx, dim_t typesize) {
             Xmm res;

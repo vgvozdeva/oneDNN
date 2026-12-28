@@ -165,7 +165,7 @@ struct brgemm_batch_element_t {
 struct DNNL_API brgemm_attr_t {
     brgemm_attr_t();
     // if unrolled kernel is used (use_uker == true)
-    // then "max_bs" is the the only batch size that can be used on kernel call
+    // then "max_bs" is the only batch size that can be used on kernel call
     // else "max_bs" is the maximum batch size that can be used
     dim_t max_bs;
     int max_top_vpad, max_bottom_vpad;
@@ -963,7 +963,7 @@ struct brgemm_kernel_t : public jit_generator_t {
 ///     A zero point only and skip the rest post-ops.
 /// @param zp_a_val - zero point value for A, required to adjust compensation
 ///     values if do_only_zp_a_val = true.
-/// @param dst_scales - Vector of inverted scale factor values for matix C,
+/// @param dst_scales - Vector of inverted scale factor values for matrix C,
 ///     common scale vector type only is supported, it must be broadcasted to
 ///     vector of simd width length.
 ///

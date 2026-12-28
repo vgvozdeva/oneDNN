@@ -1685,7 +1685,7 @@ void jit_uni_binary_injector_t<Vmm>::calculate_mb_sp_blocked_base(
     const auto r8 = host_->r8;
 
     if (blk_size > simd_w) {
-        // substract c % blk_size
+        // subtract c % blk_size
         host_->mov(r8, tmp_reg);
         host_->mov(rax, tmp_reg);
         host_->mov(tmp_reg, blk_size);

@@ -536,7 +536,7 @@ struct kernel_stat_t
         reduce_horizontal(vmm_stat, vmm_tmp);
 
         // Divide a stat by N.
-        // Note: the behavior is aligned with with kernel execution model.
+        // Note: the behavior is aligned with kernel execution model.
         //   Check for `SINGLE_KERNEL_HEURISTIC_ANCHOR` for a pairing spot.
         if (C_PER_G_ >= 32) {
             mov(reg_tmp, float2int(static_cast<float>(C_PER_G_ * SP_)));

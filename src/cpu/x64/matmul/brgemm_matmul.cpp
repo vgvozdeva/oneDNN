@@ -373,7 +373,7 @@ status_t brgemm_matmul_base_t::pd_t::init(
     const bool is_amx = isa_has_tile_accumulators(isa);
     const bool is_s8s8 = src_dt == s8 && wei_dt == s8;
     // In the case of dynamic M for amx the last tail kernel generate using
-    // non-amx isa. s8s8 proplem type is exception to avoid compensations
+    // non-amx isa. s8s8 problem type is exception to avoid compensations
     // processing for tail kernel
     const auto backup_isa = is_amx && bgmmc_.is_runtime_M && !is_s8s8
             ? (is_f16 || is_f32_f16 || is_f16_with_int_wei
@@ -1859,7 +1859,7 @@ private:
     // are sparse and packed.
     const dim_t *data_B_offsets_ptr_;
     const char *data_B_bitmask_ptr_;
-    // The size of a packed saprse block. E.g. the block
+    // The size of a packed sparse block. E.g. the block
     // for a tag 'BA16a64b4a' is 4096.
     dim_t B_packed_sparse_block_size_;
 

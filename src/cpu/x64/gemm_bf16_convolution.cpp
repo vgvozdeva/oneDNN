@@ -46,7 +46,7 @@ using namespace dnnl::impl::cpu::x64::bf16_support;
 // Below two stand-alone functions are moved out from execute_backward_data
 // and execute_backward_weights to avoid warnings with gcc 6.x and 7.x compilers
 // "declared with greater visibility than the type of its field"
-// when one lambda function is delcared whithin the other one
+// when one lambda function is declared within the other one
 void store_bfloat16_in_parallel(bfloat16_t *output_data, const float *acc_data,
         dim_t parallel_work, dim_t parallel_work_size, bool do_in_parallel) {
     parallel(do_in_parallel ? 0 : 1, [&](const int ithr, const int nthr) {
@@ -1075,7 +1075,7 @@ status_t gemm_bf16_convolution_bwd_weights_t<diff_wei_data_type>::
                                 _diff_weights, &LDC);
                         if (st_thr != status::success) {
                             st = st_thr;
-                            // Finish the loops early if failure occured.
+                            // Finish the loops early if failure occurred.
                             g = g_end;
                             mb = mb_end;
                             od = jcp.od;
@@ -1269,7 +1269,7 @@ status_t gemm_bf16_convolution_bwd_weights_t<diff_wei_data_type>::
 
                         if (st_thr != status::success) {
                             st = st_thr;
-                            // Finish the loops early if failure occured.
+                            // Finish the loops early if failure occurred.
                             g = g_end;
                             mb = mb_end;
                             od = jcp.od;

@@ -83,7 +83,7 @@ bool jit_prelu_fwd_t::pd_t::bcast_supported(const memory_desc_wrapper &src_d,
         const auto &src_strides = src_d.blocking_desc().strides;
         const auto &weights_strides = weights_d.blocking_desc().strides;
         // C should be on second position in tag (example nchw or ncw) or on
-        // last postion (nhwc)
+        // last position (nhwc)
         return src_strides[0] >= src_strides[1]
                 && IMPLICATION(
                         src_strides[1] > 1, src_strides[1] >= src_strides[2])

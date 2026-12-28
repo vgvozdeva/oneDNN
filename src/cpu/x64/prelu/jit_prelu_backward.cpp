@@ -111,7 +111,7 @@ bool jit_prelu_bwd_t::pd_t::bcast_supported(const prelu::bcast &bcast,
         const auto &src_strides = src_diff_d.blocking_desc().strides;
         const auto &weights_strides = weights_diff_d.blocking_desc().strides;
         // C should be on second position in tag (example nchw or ncw) or on
-        // last postion (nhwc)
+        // last position (nhwc)
         return src_strides[0] >= src_strides[1]
                 && IMPLICATION(
                         src_strides[1] > 1, src_strides[1] >= src_strides[2])

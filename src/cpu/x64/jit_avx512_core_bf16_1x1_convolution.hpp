@@ -291,7 +291,7 @@ struct jit_avx512_core_bf16_1x1_convolution_fwd_t : public primitive_t {
                             != format_kind::any));
 
             jcp_dw->is_fused_conv = true;
-            // TODO: Support/experiment arbitary oc_work in dw conv.
+            // TODO: Support/experiment arbitrary oc_work in dw conv.
             // Until then we keep ch_work perfectly divisible.
             while (jcp_1x1.nb_load % jcp_1x1.nb_load_blocking != 0)
                 --jcp_1x1.nb_load_blocking;

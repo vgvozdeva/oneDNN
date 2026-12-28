@@ -2325,7 +2325,7 @@ status_t init_brgemm_matmul_conf(cpu_isa_t isa, brgemm_matmul_conf_t &bgmmc,
         bgmmc.wei_scales_k_gsize = wei_scales.get_group(0);
 
         // only common and per-oc-channel scales are supported
-        // only per-ic-channel scales is supprted with weight decompression
+        // only per-ic-channel scales is supported with weight decompression
         VCONDCHECK_BG(bgmmc.is_single_wei_scale() || bgmmc.is_wei_scale_per_n
                         || IMPLICATION(bgmmc.is_wei_scale_per_k,
                                 bgmmc.with_wei_decompression),
@@ -2940,7 +2940,7 @@ status_t init_brgemm_matmul_conf(cpu_isa_t isa, brgemm_matmul_conf_t &bgmmc,
                 VERBOSE_BAD_PARAM, "B_strides");
     }
 
-    // init mem advice heuristic based on bmn threads and excution scan order
+    // init mem advice heuristic based on bmn threads and execution scan order
     if (is_superset(isa, avx10_2)) mem_advice_init(bgmmc);
 
     // Dispatch small shapes to VNNI for better performance

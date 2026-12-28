@@ -449,11 +449,11 @@ void jit_uni_i8i8_pooling_fwd_ker_t<avx2>::load_src_avg_op(
 
             // Steps to access 'tail' section:
             // 1) First load all data from the shifted src ptr
-            // 2) Now bring the required data from the end of reg to begining.
+            // 2) Now bring the required data from the end of reg to beginning.
             // Example:  idx=[31..0]
             //    vreg_src = [x,x,x,x,.....,x,-,-,-,-,-] ; x => byte data
             //    shift to transform vreg_src = [-,-,-,-,-,x,..,x,x,x,x,]
-            // Re-purposing vreg_zeros here. Set it back to zero immmediately.
+            // Re-purposing vreg_zeros here. Set it back to zero immediately.
             const int msk_gran = static_cast<int>(
                     cpu_isa_traits_t<avx2>::vlen / data_type_size(avg_proc_dt));
 
@@ -1145,7 +1145,7 @@ void jit_uni_i8i8_pooling_fwd_ker_t<avx2>::init_mask() {
             // vreg_mask -> {xreg_mask_hi, vreg_mask.xreg}
             vinserti128(vreg_mask, vreg_mask, xreg_mask_hi, 1);
 
-            // Compute mask algned to left from vreg_mask and store it in vreg_mask_2 to be use for tail processing.
+            // Compute mask aligned to left from vreg_mask and store it in vreg_mask_2 to be use for tail processing.
             const uint8_t shift = static_cast<uint8_t>(32 - jpp.c_tail);
             vperm2i128(vreg_mask_2, vreg_mask, vreg_mask, 0x08);
             if (shift <= 16) {
@@ -1519,7 +1519,7 @@ status_t jit_uni_i8i8_pooling_fwd_t<isa>::execute_forward(
     const auto &jpp = pd()->jpp_;
     const auto post_ops_binary_rhs_arg_vec
             = binary_injector::prepare_binary_args(jpp.post_ops, ctx);
-    /* Calculate when the memory-access will happen outisde of the memory
+    /* Calculate when the memory-access will happen outside of the memory
      * boundary, if so, compute a safe memory access. */
     const auto src_safe_access = reinterpret_cast<char *>(
             reinterpret_cast<ptrdiff_t>(src_i8 + src_d.size() - 1)

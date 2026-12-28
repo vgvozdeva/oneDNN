@@ -2141,7 +2141,7 @@ public:
         // Still, there are probably a lot of cases when mul/imul is faster on
         // Intel(R) Core(TM) processors. Not intended for critical path.
 
-        // TODO: detect when overflow is emminent (Roma)
+        // TODO: detect when overflow is imminent (Roma)
         // TODO: detect when using mul/imul is a better option (Roma)
 
         int p = 0; // the current power of 2

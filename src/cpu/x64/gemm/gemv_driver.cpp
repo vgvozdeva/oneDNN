@@ -591,11 +591,11 @@ dnnl_status_t jump_to_gemv(const gemm_info_t<a_t, b_t, c_t> *arg) {
     return dnnl_unimplemented;
 }
 
-template // Instatiate gemv_f32
+template // Instantiate gemv_f32
         dnnl_status_t
         jump_to_gemv<float, float, float>(
                 const gemm_info_t<float, float, float> *arg);
-template // Instatiate gemv_bf16bf16f32
+template // Instantiate gemv_bf16bf16f32
         dnnl_status_t
         jump_to_gemv<bfloat16_t, bfloat16_t, float>(
                 const gemm_info_t<bfloat16_t, bfloat16_t, float> *arg);

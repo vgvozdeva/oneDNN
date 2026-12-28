@@ -61,7 +61,7 @@ format_tag_t get_blocked_otag(const memory_desc_t &dst_md) {
 // dst/src: 1, 1, 1, ..., 1,   1/M, 1/M, ..., 1/M,   K,   K,     ..., K
 //
 // where the first k dimensions are batch dimensions, M is stride of
-// first dimesions squashed, K is stride of the second dimension squashed.
+// first dimensions squashed, K is stride of the second dimension squashed.
 //
 // therefore M = M, K = K, batch = product of first k dimensions.
 //
@@ -71,7 +71,7 @@ format_tag_t get_blocked_otag(const memory_desc_t &dst_md) {
 status_t calculate_plain_transpose_blocks(dim_t &batch, dim_t &M, dim_t &K,
         const memory_desc_t &src_md, const memory_desc_t &dst_md) {
 
-    // drop all unit dims as they they will break the calculations. Removing
+    // drop all unit dims as they will break the calculations. Removing
     // unit dims will not change the physical memory reorder problem.
     dims_t non_unit_dims {};
     int non_unit_dim = 0;
@@ -151,7 +151,7 @@ status_t calculate_plain_transpose_blocks(dim_t &batch, dim_t &M, dim_t &K,
 
     // check if src and dst are transposes of each other
 
-    // find first umatching stride by division
+    // find first unmatching stride by division
     dim_t lm_idx = -1;
     dim_t prev_M_src = src_over_dst[l_idx],
           prev_1_over_M_dst = dst_over_src[l_idx];

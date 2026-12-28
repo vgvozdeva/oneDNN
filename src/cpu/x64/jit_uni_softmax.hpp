@@ -256,7 +256,7 @@ struct jit_uni_softmax_fwd_t : public primitive_t {
 
             if (src_d.is_plain()) return true;
 
-            // It is fine to use float here as the kernel uses halfs of
+            // It is fine to use float here as the kernel uses halves of
             // vector registers.
             const dim_t blk_size = isa_max_vlen(isa) / sizeof(float);
             // 31 is a general limit, 2 is for unroll_regs_ = 4;
@@ -360,7 +360,7 @@ struct jit_uni_softmax_bwd_t : public primitive_t {
             if (!dst_d.is_dense(true) || !dst_d.only_padded_dim(axis()))
                 return false;
 
-            // It is fine to use float here as the kernel uses halfs of
+            // It is fine to use float here as the kernel uses halves of
             // vector registers.
             const dim_t blk_size = isa_max_vlen(isa) / sizeof(float);
             if (dst_d.is_plain())

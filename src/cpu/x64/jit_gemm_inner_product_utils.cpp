@@ -395,7 +395,7 @@ void jit_pp_kernel_t<isa>::advance_binary_postops_per_oc_off(const T &offset) {
 
 template <cpu_isa_t isa>
 void jit_pp_kernel_t<isa>::update_binary_postops_per_tensor_off() {
-    // substract dst_origin from current dst and divide it by dst data type
+    // subtract dst_origin from current dst and divide it by dst data type
     // size to get the correct offset
     const auto binary_post_op_offset_reg = reg_tmp_comp;
     const auto binary_post_op_current_offset_on_stack
@@ -822,7 +822,7 @@ void jit_pp_kernel_t<isa>::compute_oc_channel_blk() {
             advance_binary_postops_off(offset);
     };
 
-    // incase of non-trivial dst_mb_strides, fixup the reg_dst and reg_acc
+    // in case of non-trivial dst_mb_strides, fixup the reg_dst and reg_acc
     auto maybe_advance_mb_stride = [&]() {
         if (!this->has_trivial_mb_stride()) {
             lea(reg_dst,

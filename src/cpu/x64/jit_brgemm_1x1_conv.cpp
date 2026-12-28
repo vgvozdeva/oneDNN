@@ -342,7 +342,7 @@ void brgemm_1x1_convolution_fwd_base_t::maybe_rtus(int ithr,
         const dim_t ih = oh * jcp.stride_h;
         const dim_t iw = ow * jcp.stride_w;
 
-        // Using blk_off to offset batch is motivated input\output striding aligment
+        // Using blk_off to offset batch is motivated input\output striding alignment
         const auto inp_offset = src_d.off_l(0)
                 + n * src_d.blk_off<false, true>(1) + id * src_h_sz
                 + ih * src_w_sz + iw * jcp.ngroups * jcp.ic_without_padding
@@ -446,8 +446,8 @@ void brgemm_1x1_convolution_fwd_base_t::exec_ker(
             : (icc == pd()->ic_chunks_ - 1
                       && ((jcp.ic - ic) % jcp.ic_block != 0));
 
-    // Using blk_off to offset batch is motivated input\output striding aligment
-    // See `blk_off` definition.
+    // Using blk_off to offset batch is motivated input\output striding
+    // alignment. See `blk_off` definition.
     const auto src_mb_c_offset = src_dt_size
             * (src_d.off_l(0) + n * src_d.blk_off<false, true>(1)
                     + g * src_d.blk_off<false, true>(0, 1) * jcp.ic + ic);
@@ -464,8 +464,8 @@ void brgemm_1x1_convolution_fwd_base_t::exec_ker(
     const auto wei_offset = g * wei_g_stride + ocb * wei_ocb_stride;
     const auto wei_base = weights + wei_dt_size * wei_offset;
 
-    // Using blk_off to offset batch is motivated input\output striding aligment
-    // See `blk_off` definition.
+    // Using blk_off to offset batch is motivated input\output striding
+    // alignment. See `blk_off` definition.
     const auto dst_base = dst_dt_size
             * (dst_d.off_l(0) + n * dst_d.blk_off<false, true>(1)
                     + g * dst_d.blk_off<false, true>(0, 1) * jcp.oc + oc);

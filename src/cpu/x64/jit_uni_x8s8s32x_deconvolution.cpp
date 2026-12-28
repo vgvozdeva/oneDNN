@@ -57,7 +57,7 @@ status_t jit_uni_x8s8s32x_deconv_fwd_kernel_t<isa>::init_conf(
     const memory_desc_wrapper weights_d(&weights_md);
     const memory_desc_wrapper bias_d(&bias_md);
 
-    // disabling verbose dispatch checks for unsupported isa for better eadability
+    // disabling verbose dispatch checks for unsupported isa for better readability
     if (!mayiuse(isa)) return status::unimplemented;
 
     VDISPATCH_DECONVOLUTION_IC(
@@ -548,7 +548,7 @@ void jit_uni_x8s8s32x_deconv_fwd_kernel_vmm_t<isa,
         dim_t r_overflow, bool h_padded) {
     Xbyak::Label end_zp_pad, no_tail;
 
-    // apply once per icb loop, zp src stride paddding compensation calculate as
+    // apply once per icb loop, zp src stride padding compensation calculate as
     // zp_pad_str_compensation = conv(1, weights_s8) * zero_point_source
     cmp(reg_icb_, jcp_.nb_ic);
     jne(end_zp_pad, T_NEAR);

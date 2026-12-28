@@ -372,7 +372,7 @@ struct jit_softmax_dense_kernel_t : jit_softmax_kernel_base_t,
 
     void store(const Address &addr, const Vmm &vmm, data_type_t dt,
             bool tail = false) {
-        // Use temporary register in storing when convertion is needed
+        // Use temporary register in storing when conversion is needed
         // Or we need to restore data back to fp32 since we apply exp after
         // storing and data should be fp32
         const bool need_restore = is_logsoftmax_ && dt != f32;

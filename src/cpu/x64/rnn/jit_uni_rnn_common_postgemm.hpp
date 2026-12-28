@@ -50,7 +50,7 @@ struct jit_uni_rnn_postgemm_t : public jit_generator_t {
         , qtable(r14)
         // implementations avoid preserving Vmm(0) because of potential
         // conflicts with injector mask usage
-        // so it can be used as commong temporal vector register
+        // so it can be used as common temporal vector register
         , tmp_vector_register_idx(0)
         , qd_reg_idx(tmp_vector_register_idx)
         , bf16_reg1(zmm31)
@@ -68,7 +68,7 @@ struct jit_uni_rnn_postgemm_t : public jit_generator_t {
     bool is_projection() const { return projection_; }
 
     virtual status_t init(data_type_t src_data_t) {
-        // no need to check as bf16 is guarded for avx512 and above in rnn primtive
+        // no need to check as bf16 is guarded for avx512 and above in rnn primitive
         using namespace Xbyak;
         if (src_data_t == data_type::bf16 && !mayiuse(avx512_core_bf16)) {
             bf16_emu_ = new bf16_emulation_t(this, bf16_reg1, bf16_reg2,
@@ -708,7 +708,7 @@ protected:
     // 1. to_src was already called with the same source and with
     // write_only = false.
     // 2. the src register and the temporary registers for
-    // quantization/downconvert were not overritten in between the two
+    // quantization/downconvert were not overwritten in between the two
     // calls
     template <typename Vmm>
     void to_src(const Xbyak::Address &dst, const Vmm &src, data_type_t src_dt,

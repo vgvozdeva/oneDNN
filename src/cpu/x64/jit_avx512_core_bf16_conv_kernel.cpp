@@ -2950,7 +2950,7 @@ void jit_avx512_core_bf16_conv_bwd_weights_kernel_f32_t ::
 
         if (jcp.uses_permw_transposition) {
             if (generate_icb_loop || ic_tail) {
-                // substract pointer shift made within ic block loop
+                // subtract pointer shift made within ic block loop
                 // and move to next ic block
                 safe_add(reg_kernel,
                         get_kernel_offset(-ic_block,
@@ -2988,7 +2988,7 @@ void jit_avx512_core_bf16_conv_bwd_weights_kernel_f32_t ::
                 add(reg_src, get_src_offset(0, 0, jcp.dilate_h));
         }
         if (!generate_icb_loop && !ic_tail)
-            // substract pointer shift made within ic block loop
+            // subtract pointer shift made within ic block loop
             // and move to next kh index
             add(reg_kernel, get_kernel_offset(-ic_block, jcp.kw));
         dec(kj);
@@ -3137,7 +3137,7 @@ void jit_avx512_core_bf16_conv_bwd_weights_kernel_f32_t::compute_oh_step_common(
             } else if (jcp.dilate_h > 0) {
                 add(reg_src, get_src_offset(0, 0, jcp.dilate_h));
             }
-            // substract pointer shift made within ic block loop
+            // subtract pointer shift made within ic block loop
             // and move to next kh index
             add(reg_kernel, get_kernel_offset(-ic_block, jcp.kw));
             dec(kj);
@@ -4033,7 +4033,7 @@ void jit_avx512_core_bf16_conv_bwd_weights_kernel_f32_t::
                 Label do_store;
                 // The reg_ker ptr has highest bit set if the ddst needs to
                 // be zeroed. Those who have byte-aligned their data will
-                // suffer the consiquences :(
+                // suffer the consequences :(
                 mov(reg_tmp, reg_ker);
                 and_(reg_ker, ~1);
                 test(reg_tmp, 1);
@@ -4718,11 +4718,11 @@ void jit_avx512_core_bf16_conv_bwd_weights_kernel_f32_t::balance(
          *  (n1) if weights tensor size is less than source and destination
          *       tensors we apply the ratio of the source and destination
          *       tensor sizes to weights one as compensation coefficient to
-         *       avoid parallelization across batch size only, othervise we
+         *       avoid parallelization across batch size only, otherwise we
          *       apply additional coefficient to source component based on
          *       performance measurements
          *  (n2) use scales based on output vs input channels ratio for source
-         *       and destination componets to imporve threading balance across
+         *       and destination components to improve threading balance across
          *       input and output channels */
 
         const dim_t src_type_size = 2;

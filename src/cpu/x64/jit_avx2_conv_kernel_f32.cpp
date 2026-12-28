@@ -1794,7 +1794,7 @@ inline void jit_avx2_conv_bwd_weights_kernel_f32_t::compute_oh_step_unroll_ow(
 
 inline void jit_avx2_conv_bwd_weights_kernel_f32_t::compute_oh_step_common(
         int ic_block_step, int max_ur_w) {
-    // TODO: suppport channel tails for nxc format
+    // TODO: support channel tails for nxc format
 
     const int ic_block = static_cast<int>(jcp.ic_block);
     const int stride_w = static_cast<int>(jcp.stride_w);

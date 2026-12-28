@@ -123,7 +123,7 @@ status_t brgemm_t::finalize() {
     brgemm_desc_.req_s8s8_compensation = false;
     brgemm_desc_.req_src_s8_shift = false;
 
-    // Precompute the pallette
+    // Precompute the palette
     // If status isn't successful, it means tiles configuration is not required.
     status = brgemm_init_tiles(brgemm_desc_, palette_);
     palette_initialized_ = (status == status::success);

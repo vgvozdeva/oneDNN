@@ -6995,7 +6995,7 @@ void jit_brgemm_matmul_copy_b_cvt_bf16_t<Vmm>::copy_block(
         else
             load(blk_idx, k, n);
 
-        // Special case for goruped zp/scales when nrows == 1
+        // Special case for grouped zp/scales when nrows == 1
         if (is_wei_grouped_over_k_ && nrows == 1) {
             save_half_block(blk_idx, store_addr);
             iter++;

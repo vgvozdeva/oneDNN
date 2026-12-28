@@ -542,7 +542,7 @@ void jit_uni_eltwise_injector_t<Wmm>::tanh_compute_vector_fwd(
         }
     };
 
-    // because tanh(x) = -tanh(-x), we extract sign to make x postive
+    // because tanh(x) = -tanh(-x), we extract sign to make x positive
     // and reapply sign at the end
     h->uni_vmovups(vmm_src_original, vmm_src);
     h->uni_vandps(vmm_src, vmm_src, table_val(positive_mask));
@@ -558,7 +558,7 @@ void jit_uni_eltwise_injector_t<Wmm>::tanh_compute_vector_fwd(
     h->uni_vandps(vmm_src_shift, vmm_src_shift, table_val(tanh_idx_mask));
     h->uni_vsubps(vmm_src, vmm_src, vmm_src_shift);
 
-    // we gather and evaluate the polynonials
+    // we gather and evaluate the polynomials
     gather_coefficient_init(vmm_indices, vlen_ / sizeof(float));
     gather_coefficient(vmm_pol, 6, vmm_indices);
     for (int deg = 5; deg >= 0; --deg) {
@@ -783,7 +783,7 @@ void jit_uni_eltwise_injector_t<Wmm>::soft_relu_compute_vector_fwd(
     // and with mask (to get 0.5 * mantissa)
     h->uni_vandps(
             vmm_aux(3), vmm_aux(3), table_val(soft_relu_mantissa_sign_mask));
-    // got y. (mantisa)  0.5 < y < 1 (or with (to get 0.5 * mantissa))
+    // got y. (mantissa)  0.5 < y < 1 (or with (to get 0.5 * mantissa))
     h->uni_vorps(vmm_aux(3), vmm_aux(3), table_val(half));
     // y  = y - 1
     h->uni_vsubps(vmm_aux(3), vmm_aux(3), table_val(one));
@@ -1101,7 +1101,7 @@ void jit_uni_eltwise_injector_t<Wmm>::pow_compute_vector_fwd(
         h->uni_vmovups(vmm_src, table_val(beta));
         h->uni_vmovups(h->ptr[reg_vmm_stack_ptr_ + 1 * vlen_], vmm_src); // beta
 
-        // save function address in gpr to pass in in call instruction
+        // save function address in gpr to pass in call instruction
         h->mov(h->r12, reinterpret_cast<uintptr_t>(powf));
 
         // The 64-bit Windows ABI requires the caller to allocate 32 bytes of
@@ -2385,7 +2385,7 @@ void jit_uni_eltwise_injector_t<Wmm>::register_table_entries() {
             {gelu_erf_twenty_four, {0x00000018, true}},
     };
 
-    // gelu_erf(x) minimax polynomials for piecewise approximaxtion
+    // gelu_erf(x) minimax polynomials for piecewise approximation
     static const table_t gelu_erf_minimax_polynomial {
             // coefficients of degree  0
             {gelu_erf_minimax_pol, {0xa6f2cb94, false}}, // -0x1.e59728p-50

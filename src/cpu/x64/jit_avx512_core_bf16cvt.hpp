@@ -119,11 +119,11 @@ private:
 public:
     void init_vcvtneps2bf16() {
         const int selector_int32 =
-                /* qnan input to qnan output (presenrving input bits 0..21) */
+                /* qnan input to qnan output (preserving input bits 0..21) */
                 encode_fixup_selector(
                         fixup_input_code_snan, fixup_output_code_qnan_input)
                 |
-                /* snan input to qnan output (presenrving input bits 0..21) */
+                /* snan input to qnan output (preserving input bits 0..21) */
                 encode_fixup_selector(
                         fixup_input_code_qnan, fixup_output_code_qnan_input)
                 |

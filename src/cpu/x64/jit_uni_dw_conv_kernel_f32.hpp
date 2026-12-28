@@ -212,7 +212,7 @@ private:
 
     const Xbyak::AddressFrame &vmmword = (isa == avx2) ? yword : zword;
 
-    /* Offset between input and accummulators is 3, therefore, assume 'kw'
+    /* Offset between input and accumulators is 3, therefore, assume 'kw'
      * is no larger than 3*/
     inline Vmm get_bias_reg(int idx = 0) { return Vmm(idx); }
     inline Vmm get_output_reg(int idx) {

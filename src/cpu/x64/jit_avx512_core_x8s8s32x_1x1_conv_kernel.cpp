@@ -1195,9 +1195,9 @@ status_t jit_avx512_core_x8s8s32x_1x1_conv_kernel_t::init_conf(
     jcp.nb_load = div_up(jcp.load_dim, jcp.load_block);
     jcp.nb_reduce = div_up(jcp.reduce_dim, jcp.reduce_block);
 
-    // miniumum size of load dim chunk for work distribution within threads
+    // minimum size of load dim chunk for work distribution within threads
     jcp.nb_load_chunk = 1;
-    // peformance improvements for googlenet_v3, mb=1;
+    // performance improvements for googlenet_v3, mb=1;
     // TODO: generalize this condition and rewrite it in appropriate manner
     int ncores_per_socket
             = (int)cpu().getNumCores(Xbyak::util::CpuTopologyLevel::CoreLevel);

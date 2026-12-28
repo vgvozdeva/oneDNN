@@ -388,7 +388,7 @@ struct jit_bnorm_s8_t<avx2> : public jit_bnorm_base_t<avx2> {
         uni_vcmpps(vmm_mask, vmm_dst, vzero, _cmp_lt_os);
         uni_vmulps(vmm_aux, vmm_aux, vmm_dst);
         uni_vblendvps(
-                vmm_dst, vmm_dst, vmm_aux, vmm_mask); // swaped aux and dst
+                vmm_dst, vmm_dst, vmm_aux, vmm_mask); // swapped aux and dst
     }
 
     void compute_dst(bool need_tail) override {

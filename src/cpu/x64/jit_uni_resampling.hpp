@@ -91,7 +91,7 @@ private:
     /*
      * Fills indices_ with the data that contains the corresponding
      * corners from input tensor for each output point and fills
-     * weights_ with with the data that contains weights for
+     * weights_ with the data that contains weights for
      * corners from input tensor for each output point.
      * The data is arranged as follows:
      * NSPC and BLOCKED:

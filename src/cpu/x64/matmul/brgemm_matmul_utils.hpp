@@ -447,7 +447,7 @@ struct brgemm_matmul_conf_utils_t {
                 || bgmmc.wei_tag != plain_tensor_layout_tag;
         if (use_blocked_LDB) return bgmmc.wei_n_blk;
         // When K == 1 we always pick "ab" format for B (see set_or_check_B_tag)
-        // regardles of whether the actual tag was "ab" or  "ba".
+        // regardless of whether the actual tag was "ab" or  "ba".
         // Since the implementation assumes the "ab" format is used we cannot
         // use bgmmc.B_strides[1] directly as the strides could be specified for
         // "ba" therefore we need to use bgmmc.N instead.

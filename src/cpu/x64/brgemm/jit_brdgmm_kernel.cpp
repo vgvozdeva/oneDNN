@@ -269,8 +269,8 @@ void jit_brdgmm_kernel_t<Wmm>::apply_post_ops(
     const int v_substep = vnni_substep();
 
     // collect vmm_idx's to apply post ops.
-    // incase of avx2_vnni_2 tails, it is possible we do not need apply post-ops
-    // to last vnni_substep
+    // in case of avx2_vnni_2 tails, it is possible we do not need apply
+    // post-ops to last vnni_substep
     for_(int v_i = 0; v_i < v_substep; ++v_i)
     for_(int m_i = 0; m_i < m_blocks; ++m_i)
     for (int n_i = 0; n_i < n_blocks; ++n_i) {

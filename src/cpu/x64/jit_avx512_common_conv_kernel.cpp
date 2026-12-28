@@ -2244,7 +2244,7 @@ status_t jit_avx512_common_conv_bwd_data_kernel_f32_t::init_conf(
                 = with_groups ? static_cast<int>(jcp.ngroups) : ndims - 2;
         float eff = -1.0f;
         float best_thr_eff = -1.0f;
-        // When thr_eff equals zero (cannot get the proper effciency)
+        // When thr_eff equals zero (cannot get the proper efficiency)
         // simply set the thread as 4 now
         // And update the eff inside get_iw_block to avoid redundant
         // computation when thr_eff != 0 but current eff == 0

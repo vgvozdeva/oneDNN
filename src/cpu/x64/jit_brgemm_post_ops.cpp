@@ -456,7 +456,7 @@ void dnnl::impl::cpu::x64::jit_brgemm_kernel_post_ops_t<Vmm>::apply_post_ops(
 
     for_(int m = 0; m < m_block; m++)
     for (int n = 0; n < n_block; n++) {
-        // incase of tail, stores are unconditionally masked, regardless
+        // in case of tail, stores are unconditionally masked, regardless
         // of `n`, implying n_block must be equal to `1`.
         assert(IMPLICATION(tail > 0, n_block == 1));
         auto vmm = vector(m, n);

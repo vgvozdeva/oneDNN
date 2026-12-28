@@ -1813,7 +1813,7 @@ void jit_uni_dw_conv_bwd_weights_kernel_f32_t<isa>::calculate_w_unrolling(
                 unroll_w_tail += unroll_w;
                 unroll_trips--;
             } else {
-                /* Idealy, this case shouldn't happen */
+                /* Ideally, this case shouldn't happen */
                 unroll_w_tail += (unroll_w - unroll_w / 2);
                 unroll_w = unroll_w / 2;
             }

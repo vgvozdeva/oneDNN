@@ -106,7 +106,7 @@ status_t set_and_or_check_formats(const convolution_desc_t &desc,
     const bool with_bias = desc.prop_kind != prop_kind::backward_data;
 
     // Check that nspc is the default layout for convolutions,
-    // or that expected performance gain outweights potential
+    // or that expected performance gain outweighs potential
     // cost of extra reorders.
     // Currently this means:
     // - int8 with any forward prop_kind on any isa
