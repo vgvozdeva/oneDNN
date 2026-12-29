@@ -40,6 +40,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Install codespell
+        run: pip install codespell==2.4.3
       - name: Check commit messages
         run: python3 ./.github/automation/commit-msg-check.py "${{ github.event.pull_request.head.sha }}" "${{ github.event.pull_request.base.sha }}"
 

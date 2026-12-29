@@ -19,6 +19,7 @@
 # *******************************************************************************
 
 import argparse
+import os
 import re
 import subprocess
 
@@ -79,6 +80,35 @@ def __numCharacterCheck(msg: str):
             return False
 
 
+def __spellCheck(msg: str):
+    status = "Message spelling:"
+    ignore_words = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "codespell-ignore.txt"
+    )
+    result = subprocess.run(
+        ["codespell", "--ignore-words", ignore_words, "-"],
+        input=msg,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode == 0:
+        print(f"{status} OK")
+        return True
+
+    for line in result.stdout.splitlines():
+        if " ==> " in line:
+            word, fix = line.strip().split(" ==> ")
+            print(f"{status} FAILED: '{word}' should be '{fix}'")
+    if " ==> " in result.stdout:
+        print(
+            f"{status} If this is a valid term, add it to "
+            ".github/automation/codespell-ignore.txt"
+        )
+    if result.stderr:
+        print(f"{status} FAILED: {result.stderr.strip()}")
+    return False
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("head", help="Head commit of PR branch")
@@ -89,22 +119,25 @@ def main():
 
     commit_range = base + ".." + head
     messages = subprocess.run(
-        ["git", "rev-list", "--format=oneline", commit_range],
+        ["git", "log", "--format=%H%x00%s%x00%B%x00", commit_range],
         capture_output=True,
         text=True,
-    ).stdout
+    ).stdout.split("\0")
 
     is_ok = True
-    for i in messages.splitlines():
-        print(i)
-        commit_msg = i.split(" ", 1)[1]
+    for sha, commit_msg, full_msg in zip(
+        messages[0::3], messages[1::3], messages[2::3]
+    ):
+        print(sha.strip(), commit_msg)
         result = __numCharacterCheck(commit_msg)
         is_ok = is_ok and result
         result = __scopeCheck(commit_msg)
         is_ok = is_ok and result
+        result = __spellCheck(full_msg)
+        is_ok = is_ok and result
 
     if is_ok:
-        print("All commmit messages are formatted correctly. ")
+        print("All commit messages are formatted correctly. ")
     else:
         print(
             "Some commit message checks failed. Please align commit messages "
